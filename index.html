@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="لعبة تعليمية تفاعلية للأطفال لتعلم الحروف العربية الثمانية والعشرين بالصوت والصورة والكتابة والحركات.">
+<title>لعبة الحروف العربية 🌟</title>
+<style>
+:root{
+  --bg:#fff7e6;
+  --card:#ffffff;
+  --ink:#3b2a1a;
+  --muted:#7d6650;
+  --a:#ff7a59;
+  --b:#3ec1d3;
+  --c:#6bcb5b;
+  --d:#ffc83d;
+  --e:#9b6dff;
+  --f:#ff5ca8;
+  --shadow:rgba(0,0,0,.16);
+}
+[data-theme="dark"]{
+  --bg:#231b38;
+  --card:#332850;
+  --ink:#fff4de;
+  --muted:#cbbce6;
+  --shadow:rgba(0,0,0,.38);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#231b38;
+    --card:#332850;
+    --ink:#fff4de;
+    --muted:#cbbce6;
+    --shadow:rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  user-select:none;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+header{
+  width:100%;
+  max-width:560px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 14px;
+  font-size:20px;
+  font-weight:700;
+  gap:8px;
+}
+.hdr-left,.hdr-right{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  border:0;
+  background:var(--card);
+  border-radius:14px;
+  padding:8px 12px;
+  font-size:20px;
+  color:var(--ink);
+  box-shadow:0 3px 0 var(--shadow);
+  cursor:pointer;
+  line-height:1;
+}
+.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.stars-pill{
+  background:var(--card);
+  border-radius:16px;
+  padding:6px 14px;
+  box-shadow:0 3px 0 var(--shadow);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:20px;
+}
+main{
+  width:100%;
+  max-width:560px;
+  padding:4px 16px 24px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+h1{font-size:clamp(28px,6vw,36px);margin:6px 0 14px}
+.sub{font-size:15px;color:var(--muted);margin:-8px 0 14px}
+.menu button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin:11px 0;
+  padding:18px 16px;
+  font-size:clamp(21px,5vw,26px);
+  font-weight:700;
+  border:0;
+  border-radius:22px;
+  color:#fff;
+  box-shadow:0 6px 0 rgba(0,0,0,.22);
+  cursor:pointer;
+  transition:transform .1s;
+}
+.menu button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.m1{background:var(--a)}.m2{background:var(--b)}.m3{background:var(--c)}.m4{background:var(--e)}.m5{background:var(--f)}
+.big{font-size:clamp(108px,26vw,148px);line-height:1.1;font-weight:700;color:var(--a);margin:4px 0}
+.pic{font-size:clamp(80px,20vw,106px);line-height:1.1}
+.word{font-size:clamp(26px,6vw,34px);font-weight:700;margin:4px 0 10px}
+.harakat{display:flex;justify-content:center;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.harakat button{
+  border:0;
+  background:var(--card);
+  color:var(--ink);
+  border-radius:14px;
+  padding:8px 14px;
+  font-size:18px;
+  font-weight:700;
+  box-shadow:0 3px 0 var(--shadow);
+  cursor:pointer;
+}
+.harakat button.on{background:var(--e);color:#fff}
+.nav{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.nav button,.say{
+  border:0;
+  border-radius:20px;
+  padding:14px 22px;
+  font-size:clamp(20px,4.5vw,24px);
+  font-weight:700;
+  color:#fff;
+  background:var(--b);
+  box-shadow:0 5px 0 rgba(0,0,0,.2);
+  cursor:pointer;
+}
+.nav button:active,.say:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.say{background:var(--d);color:#3b2a1a;font-size:clamp(22px,5vw,28px);padding:14px 30px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+@media (max-width:420px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+.grid button{
+  border:0;
+  background:var(--card);
+  color:var(--ink);
+  border-radius:12px;
+  padding:8px 0;
+  font-size:26px;
+  font-weight:700;
+  box-shadow:0 3px 0 var(--shadow);
+  cursor:pointer;
+}
+.grid button.on{background:var(--d);color:#3b2a1a}
+.q{font-size:clamp(22px,5vw,26px);font-weight:700;margin:6px 0 14px;min-height:64px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts button{
+  border:0;
+  border-radius:24px;
+  background:var(--card);
+  color:var(--ink);
+  font-size:clamp(60px,16vw,84px);
+  font-weight:700;
+  padding:14px 0;
+  box-shadow:0 6px 0 var(--shadow);
+  cursor:pointer;
+}
+.opts button.ok{background:var(--c);color:#fff}
+.opts button.no{background:#f06a6a;color:#fff;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bar{height:14px;background:rgba(0,0,0,.14);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.pop{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.22)}}
+.end .stars{font-size:54px;margin:10px 0}
+.hidden{display:none !important}
+
+/* Trace & Write Canvas */
+.trace-wrap{
+  position:relative;
+  width:100%;
+  max-width:340px;
+  aspect-ratio:1/1;
+  margin:8px auto 12px;
+  background:var(--card);
+  border-radius:26px;
+  box-shadow:0 6px 0 var(--shadow);
+  overflow:hidden;
+  border:4px dashed rgba(62,193,211,.45);
+}
+#traceGuide,#traceCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+#traceCanvas{touch-action:none;cursor:crosshair}
+.palette{display:flex;justify-content:center;gap:10px;margin:8px 0 12px}
+.swatch{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+  cursor:pointer;
+}
+.swatch.on{transform:scale(1.18);outline:3px solid var(--ink)}
+.trace-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.trace-tools button{
+  border:0;
+  border-radius:16px;
+  padding:10px 16px;
+  font-size:18px;
+  font-weight:700;
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.2);
+}
+
+/* Balloon Pop Game */
+.sky{
+  position:relative;
+  width:100%;
+  height:360px;
+  background:linear-gradient(180deg,rgba(62,193,211,.22),rgba(123,211,107,.12));
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 2px rgba(62,193,211,.25);
+  margin-top:8px;
+}
+.balloon{
+  position:absolute;
+  width:78px;
+  height:92px;
+  border-radius:50% 50% 48% 48%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:44px;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.25);
+  box-shadow:inset -8px -10px 0 rgba(0,0,0,.12),0 6px 12px rgba(0,0,0,.18);
+  cursor:pointer;
+  transition:transform .12s;
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  bottom:-18px;
+  width:2px;
+  height:18px;
+  background:rgba(120,120,120,.6);
+}
+.balloon:active{transform:scale(1.15)}
+
+/* Stickers Shelf */
+.stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.sticker-card{
+  background:var(--card);
+  border-radius:20px;
+  padding:14px 8px;
+  box-shadow:0 4px 0 var(--shadow);
+}
+.sticker-card.locked{opacity:.42;filter:grayscale(1)}
+.sticker-icon{font-size:46px;line-height:1.1}
+.sticker-lbl{font-size:14px;font-weight:700;margin-top:6px}
+
+/* Confetti Canvas */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#222;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:700;
+  z-index:100;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<header>
+  <div class="hdr-left">
+    <button class="icon-btn" id="home" onclick="show('menu')" aria-label="القائمة الرئيسية">🏠</button>
+    <button class="icon-btn" id="muteBtn" onclick="toggleMute()" aria-label="الصوت">🔊</button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="المظهر">🌙</button>
+  </div>
+  <div class="hdr-right">
+    <button class="stars-pill" style="border:0;cursor:pointer;color:var(--ink)" onclick="openStickers()" title="ألبوم الجوائز">⭐ <b id="tot">0</b> 🏆</button>
+  </div>
+</header>
+
+<main>
+  <!-- القائمة الرئيسية -->
+  <section id="menu" class="menu">
+    <h1>🌟 لعبة الحروف 🌟</h1>
+    <p class="sub">تعلّم الحروف العربية بالصوت والصورة والكتابة</p>
+    <button class="m1" onclick="learn(0)">📖 هيا نتعلّم الحروف</button>
+    <button class="m4" onclick="openTrace(0)">✍️ اكتب الحرف بيدك</button>
+    <button class="m2" onclick="startQ('ear')">👂 استمع واختر</button>
+    <button class="m3" onclick="startQ('pic')">🖼️ الحرف الأول للصورة</button>
+    <button class="m5" onclick="startBalloons()">🎈 فرقع بالون الحرف</button>
+  </section>
+
+  <!-- وضع التعلّم + الحركات -->
+  <section id="learn" class="hidden">
+    <div class="big" id="L"></div>
+    <div class="harakat" id="H">
+      <button class="on" onclick="setHarakat(0)">الحرف</button>
+      <button onclick="setHarakat(1)">فَتْحَة (ـَ)</button>
+      <button onclick="setHarakat(2)">ضَمَّة (ـُ)</button>
+      <button onclick="setHarakat(3)">كَسْرَة (ـِ)</button>
+    </div>
+    <div class="pic" id="P"></div>
+    <div class="word" id="W"></div>
+    <button class="say" onclick="sayL()">🔊 استمع</button>
+    <div class="nav">
+      <button onclick="learn(i+1)">◀ التالي</button>
+      <button onclick="openTrace(i)" style="background:var(--e)">✍️ اكتبه</button>
+      <button onclick="learn(i-1)">السابق ▶</button>
+    </div>
+    <div class="grid" id="G"></div>
+  </section>
+
+  <!-- وضع الكتابة والتتبع -->
+  <section id="trace" class="hidden">
+    <h2 style="margin:2px 0 4px">✍️ تتبّع الحرف: <span id="TL" style="color:var(--a)"></span> <span id="TP"></span></h2>
+    <div class="trace-wrap">
+      <canvas id="traceGuide" width="340" height="340"></canvas>
+      <canvas id="traceCanvas" width="340" height="340"></canvas>
+    </div>
+    <div class="palette" id="PAL"></div>
+    <div class="trace-tools">
+      <button style="background:var(--d);color:#3b2a1a" onclick="sayTrace()">🔊 اسمع</button>
+      <button style="background:#f06a6a" onclick="clearTrace()">🗑️ مسح</button>
+      <button style="background:var(--c)" onclick="checkTrace()">✅ أحسنت!</button>
+    </div>
+    <div class="nav">
+      <button onclick="openTrace(i+1)">◀ التالي</button>
+      <button onclick="openTrace(i-1)">السابق ▶</button>
+    </div>
+  </section>
+
+  <!-- وضع الاختبار -->
+  <section id="quiz" class="hidden">
+    <div class="bar"><i id="B"></i></div>
+    <div class="q" id="Q"></div>
+    <div class="opts" id="O"></div>
+  </section>
+
+  <!-- وضع البالونات -->
+  <section id="balloons" class="hidden">
+    <div class="bar"><i id="BB"></i></div>
+    <div class="q" id="BQ" style="min-height:46px;margin-bottom:4px"></div>
+    <button class="say" style="padding:8px 20px;font-size:20px" onclick="sayBalloonTarget()">🔊 أعد السماع</button>
+    <div class="sky" id="SKY"></div>
+  </section>
+
+  <!-- ألبوم الملصقات والجوائز -->
+  <section id="stickers" class="hidden">
+    <h1>🏆 ألبوم الجوائز</h1>
+    <p class="sub">اجمع النجوم لتفتح كل الملصقات!</p>
+    <div class="stickers" id="SL"></div>
+    <div class="menu"><button class="m2" onclick="show('menu')">🏠 العودة للقائمة</button></div>
+  </section>
+
+  <!-- نهاية الجولة -->
+  <section id="end" class="hidden end">
+    <h1 id="ET"></h1>
+    <div class="stars" id="ES"></div>
+    <div class="menu">
+      <button class="m3" onclick="replayLast()">🔁 أعِد اللعب</button>
+      <button class="m2" onclick="show('menu')">🏠 القائمة</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// [الحرف, الاسم المنطوق بالتشكيل, الكلمة, الصورة, مفتوح, مضموم, مكسور]
+var D=[
+  ["أ","أَلِف","أَرْنَب","🐰","أَ","أُ","إِ"],
+  ["ب","بَاء","بَطَّة","🦆","بَ","بُ","بِ"],
+  ["ت","تَاء","تِمْسَاح","🐊","تَ","تُ","تِ"],
+  ["ث","ثَاء","ثَعْلَب","🦊","ثَ","ثُ","ثِ"],
+  ["ج","جِيم","جَمَل","🐪","جَ","جُ","جِ"],
+  ["ح","حَاء","حِصَان","🐴","حَ","حُ","حِ"],
+  ["خ","خَاء","خَرُوف","🐑","خَ","خُ","خِ"],
+  ["د","دَال","دَجَاجَة","🐔","دَ","دُ","دِ"],
+  ["ذ","ذَال","ذُرَة","🌽","ذَ","ذُ","ذِ"],
+  ["ر","رَاء","رُمَّان","🍎","رَ","رُ","رِ"],
+  ["ز","زَاي","زَرَافَة","🦒","زَ","زُ","زِ"],
+  ["س","سِين","سَمَكَة","🐟","سَ","سُ","سِ"],
+  ["ش","شِين","شَمْس","☀️","شَ","شُ","شِ"],
+  ["ص","صَاد","صَارُوخ","🚀","صَ","صُ","صِ"],
+  ["ض","ضَاد","ضِفْدَع","🐸","ضَ","ضُ","ضِ"],
+  ["ط","طَاء","طَائِرَة","✈️","طَ","طُ","طِ"],
+  ["ظ","ظَاء","ظَرْف","✉️","ظَ","ظُ","ظِ"],
+  ["ع","عَيْن","عِنَب","🍇","عَ","عُ","عِ"],
+  ["غ","غَيْن","غَيْمَة","☁️","غَ","غُ","غِ"],
+  ["ف","فَاء","فِيل","🐘","فَ","فُ","فِ"],
+  ["ق","قَاف","قَمَر","🌙","قَ","قُ","قِ"],
+  ["ك","كَاف","كَلْب","🐶","كَ","كُ","كِ"],
+  ["ل","لَام","لَيْمُون","🍋","لَ","لُ","لِ"],
+  ["م","مِيم","مَوْز","🍌","مَ","مُ","مِ"],
+  ["ن","نُون","نَحْلَة","🐝","نَ","نُ","نِ"],
+  ["ه","هَاء","هَدِيَّة","🎁","هَ","هُ","هِ"],
+  ["و","وَاو","وَرْدَة","🌹","وَ","وُ","وِ"],
+  ["ي","يَاء","يَد","✋","يَ","يُ","يِ"]
+];
+
+var STICKERS=[
+  {need:5,icon:"🦁",name:"الأسد الشجاع"},
+  {need:15,icon:"🚀",name:"رائد الفضاء"},
+  {need:30,icon:"🦄",name:"الحصان السحري"},
+  {need:50,icon:"🐳",name:"الحوت الذكي"},
+  {need:75,icon:"🦖",name:"الديناصور اللطيف"},
+  {need:100,icon:"👑",name:"تاج بطل الحروف"}
+];
+
+var i=0,harakat=0,mode="ear",lastGame="ear",qs=[],n=0,score=0,busy=false,total=0,muted=false;
+var AC=null,arVoice=null,timers=[],toastTimer=null,balloonRAF=null,balloonsArr=[],balloonTarget=null,balloonRound=0;
+
+function $(x){return document.getElementById(x)}
+
+// تحميل النجوم والإعدادات المحفوظة
+try{
+  total=+localStorage.getItem("huroof_total")||0;
+  muted=localStorage.getItem("huroof_muted")==="1";
+  var savedTheme=localStorage.getItem("huroof_theme");
+  if(savedTheme){document.documentElement.setAttribute("data-theme",savedTheme)}
+}catch(e){}
+$("tot").textContent=total;
+updateHdrIcons();
+
+function getEffectiveTheme(){
+  var th=document.documentElement.getAttribute("data-theme");
+  if(th)return th;
+  return (window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";
+}
+
+function updateHdrIcons(){
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+  $("themeBtn").textContent=getEffectiveTheme()==="dark"?"☀️":"🌙";
+}
+
+function toggleMute(){
+  muted=!muted;
+  try{localStorage.setItem("huroof_muted",muted?"1":"0")}catch(e){}
+  if(muted&&window.speechSynthesis)speechSynthesis.cancel();
+  updateHdrIcons();
+}
+
+function toggleTheme(){
+  var next=getEffectiveTheme()==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("huroof_theme",next)}catch(e){}
+  updateHdrIcons();
+}
+
+// إدارة المؤقتات لمنع التداخل عند العودة للقائمة
+function later(fn,ms){
+  var id=setTimeout(fn,ms);
+  timers.push(id);
+  return id;
+}
+function clearAllTimers(){
+  while(timers.length)clearTimeout(timers.pop());
+  if(balloonRAF){cancelAnimationFrame(balloonRAF);balloonRAF=null}
+}
+
+function toast(msg){
+  var t=$("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},2000);
+}
+
+// تهيئة صوت المتصفح واختيار أفضل صوت عربي متاح
+function loadArabicVoice(){
+  if(!window.speechSynthesis)return;
+  var voices=speechSynthesis.getVoices()||[];
+  arVoice=voices.find(function(v){return v.lang==="ar-SA"})
+    ||voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf("ar")===0})
+    ||null;
+}
+if(window.speechSynthesis){
+  loadArabicVoice();
+  if(typeof speechSynthesis.onvoiceschanged!=="undefined"){
+    speechSynthesis.onvoiceschanged=loadArabicVoice;
+  }
+}
+
+function unlockAudio(){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+  }catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,{once:true});
+
+function say(t){
+  if(muted)return;
+  try{
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);
+    if(arVoice){u.voice=arVoice;u.lang=arVoice.lang}else{u.lang="ar-SA"}
+    u.rate=0.82;
+    u.pitch=1.15;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function tone(f,d,type){
+  if(muted)return;
+  try{
+    unlockAudio();
+    if(!AC)return;
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";
+    o.frequency.value=f;
+    g.gain.setValueAtTime(.14,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+    o.connect(g);g.connect(AC.destination);
+    o.start();o.stop(AC.currentTime+d);
+  }catch(e){}
+}
+function good(){tone(587,.12);later(function(){tone(784,.14)},110);later(function(){tone(1046,.22)},220)}
+function bad(){tone(190,.26,"square")}
+
+function addStar(count){
+  total+=(count||1);
+  $("tot").textContent=total;
+  try{localStorage.setItem("huroof_total",total)}catch(e){}
+}
+
+function show(s){
+  clearAllTimers();
+  ["menu","learn","trace","quiz","balloons","stickers","end"].forEach(function(k){
+    $(k).classList.toggle("hidden",k!==s);
+  });
+  $("home").style.visibility=s==="menu"?"hidden":"visible";
+  if(window.speechSynthesis)speechSynthesis.cancel();
+}
+
+// =========================================================
+// 1. وضع التعلّم + الحركات
+// =========================================================
+function setHarakat(h){
+  harakat=h;
+  var btns=$("H").querySelectorAll("button");
+  btns.forEach(function(b,idx){b.classList.toggle("on",idx===h)});
+  var d=D[i];
+  $("L").textContent=h===0?d[0]:d[3+h];
+  sayL();
+}
+function sayL(){
+  var d=D[i];
+  var l=$("L");
+  l.classList.remove("pop");void l.offsetWidth;l.classList.add("pop");
+  if(harakat===0){say(d[1]+"، "+d[2])}
+  else{
+    var hNames=["","فَتْحَة","ضَمَّة","كَسْرَة"];
+    var hLong=(harakat===1?(d[0]==="أ"?"أَ":"ا"):harakat===2?"و":"ي");
+    var syllable=d[0]==="أ"?d[3+harakat]:(d[3+harakat]+hLong);
+    say(d[1]+" "+hNames[harakat]+"، "+syllable);
+  }
+}
+function learn(k){
+  i=(k+D.length)%D.length;
+  var d=D[i];
+  $("L").textContent=harakat===0?d[0]:d[3+harakat];
+  $("P").textContent=d[3];
+  $("W").textContent=d[2];
+  show("learn");
+  var g=$("G");g.innerHTML="";
+  D.forEach(function(x,j){
+    var b=document.createElement("button");
+    b.textContent=x[0];
+    if(j===i)b.className="on";
+    b.onclick=function(){learn(j)};
+    g.appendChild(b);
+  });
+  sayL();
+}
+
+// =========================================================
+// 2. وضع الكتابة والتتبع باللمس (Canvas)
+// =========================================================
+var COLORS=["#ff7a59","#3ec1d3","#6bcb5b","#9b6dff","#3b2a1a"];
+var penColor=COLORS[0],drawing=false,drawnPixels=0;
+var gCtx=$("traceGuide").getContext("2d"),tCtx=$("traceCanvas").getContext("2d");
+
+(function buildPalette(){
+  var p=$("PAL");
+  COLORS.forEach(function(col,idx){
+    var s=document.createElement("button");
+    s.className="swatch"+(idx===0?" on":"");
+    s.style.background=col;
+    s.onclick=function(){
+      penColor=col;
+      p.querySelectorAll(".swatch").forEach(function(el){el.classList.remove("on")});
+      s.classList.add("on");
+    };
+    p.appendChild(s);
+  });
+})();
+
+function drawTraceGuide(){
+  var w=340,h=340;
+  gCtx.clearRect(0,0,w,h);
+  // خطوط إرشادية خفيفة
+  gCtx.strokeStyle="rgba(150,150,150,0.22)";
+  gCtx.lineWidth=2;
+  gCtx.setLineDash([8,8]);
+  gCtx.beginPath();
+  gCtx.moveTo(20,h*0.62);gCtx.lineTo(w-20,h*0.62);
+  gCtx.stroke();
+  gCtx.setLineDash([]);
+
+  // الحرف الشفاف للتتبع
+  gCtx.fillStyle="rgba(62,193,211,0.24)";
+  gCtx.font="bold 220px 'Segoe UI',Tahoma,Arial,sans-serif";
+  gCtx.textAlign="center";
+  gCtx.textBaseline="middle";
+  gCtx.fillText(D[i][0],w/2,h/2+10);
+}
+
+function clearTrace(){
+  tCtx.clearRect(0,0,340,340);
+  drawnPixels=0;
+}
+
+function openTrace(k){
+  i=(k+D.length)%D.length;
+  $("TL").textContent=D[i][0]+" ("+D[i][1]+")";
+  $("TP").textContent=D[i][3];
+  show("trace");
+  drawTraceGuide();
+  clearTrace();
+  sayTrace();
+}
+
+function sayTrace(){say("اُكْتُبْ حَرْفَ "+D[i][1])}
+
+function getCanvasPt(e){
+  var r=$("traceCanvas").getBoundingClientRect();
+  var cx=e.touches?e.touches[0].clientX:e.clientX;
+  var cy=e.touches?e.touches[0].clientY:e.clientY;
+  return {x:(cx-r.left)*(340/r.width),y:(cy-r.top)*(340/r.height)};
+}
+
+var tc=$("traceCanvas");
+tc.addEventListener("pointerdown",function(e){
+  drawing=true;
+  if(tc.setPointerCapture&&e.pointerId!==undefined){try{tc.setPointerCapture(e.pointerId)}catch(err){}}
+  var pt=getCanvasPt(e);
+  tCtx.beginPath();
+  tCtx.moveTo(pt.x,pt.y);
+  tCtx.lineCap="round";
+  tCtx.lineJoin="round";
+  tCtx.lineWidth=18;
+  tCtx.strokeStyle=penColor;
+  tCtx.lineTo(pt.x+0.1,pt.y+0.1);
+  tCtx.stroke();
+  drawnPixels+=4;
+});
+tc.addEventListener("pointermove",function(e){
+  if(!drawing)return;
+  var pt=getCanvasPt(e);
+  tCtx.lineTo(pt.x,pt.y);
+  tCtx.stroke();
+  drawnPixels+=2;
+});
+window.addEventListener("pointerup",function(){drawing=false});
+window.addEventListener("pointercancel",function(){drawing=false});
+
+function checkTrace(){
+  if(drawnPixels<35){
+    bad();
+    toast("تتبّع الحرف أولاً بقلمك! ✍️");
+    say("حاول كتابة الحرف");
+    return;
+  }
+  good();
+  addStar(1);
+  launchConfetti();
+  say("رائع! كتابة جميلة لحرف "+D[i][1]);
+  toast("أحسنت! +1 ⭐");
+  later(function(){openTrace(i+1)},1300);
+}
+
+// =========================================================
+// 3 & 4. الاختبارات (استمع واختر / الحرف الأول)
+// =========================================================
+function shuffle(a){
+  a=a.slice();
+  for(var k=a.length-1;k>0;k--){
+    var j=Math.floor(Math.random()*(k+1));
+    var t=a[k];a[k]=a[j];a[j]=t;
+  }
+  return a;
+}
+
+function startQ(m){
+  mode=m;lastGame=m;
+  qs=shuffle(D).slice(0,10);
+  n=0;score=0;
+  show("quiz");
+  next();
+}
+
+function next(){
+  if(n>=qs.length)return finish(score,qs.length);
+  busy=false;
+  $("B").style.width=(n/qs.length*100)+"%";
+  var d=qs[n];
+  var w=shuffle(D.filter(function(x){return x[0]!==d[0]})).slice(0,3);
+  var o=shuffle(w.concat([d]));
+
+  if(mode==="ear"){
+    $("Q").innerHTML="🔊 أين الحرف: <span style='color:var(--a)'>"+d[1]+"</span>؟";
+    later(function(){say("أين الحرف "+d[1])},150);
+  }else{
+    $("Q").innerHTML='<span style="font-size:84px;line-height:1.1">'+d[3]+'</span><br>'+d[2]+"... بأيّ حرف تبدأ؟";
+    later(function(){say(d[2])},150);
+  }
+  var O=$("O");O.innerHTML="";
+  o.forEach(function(x){
+    var b=document.createElement("button");
+    b.textContent=x[0];
+    b.onclick=function(){pick(b,x[0]===d[0],d)};
+    O.appendChild(b);
+  });
+}
+
+function pick(b,ok,d){
+  if(busy)return;
+  if(ok){
+    busy=true;
+    b.className="ok pop";
+    good();
+    score++;
+    addStar(1);
+    say("أحسنت! "+d[1]);
+    later(function(){n++;next()},1050);
+  }else{
+    b.className="no";
+    bad();
+    say("حاول مرة أخرى");
+  }
+}
+
+// =========================================================
+// 5. لعبة البالونات (فرقع بالون الحرف)
+// =========================================================
+var B_COLORS=["#ff7a59","#3ec1d3","#6bcb5b","#ffc83d","#9b6dff","#ff5ca8"];
+function startBalloons(){
+  lastGame="balloons";
+  show("balloons");
+  score=0;balloonRound=0;
+  nextBalloonRound();
+}
+
+function sayBalloonTarget(){
+  if(balloonTarget)say("فرقع بالون حرف "+balloonTarget[1]);
+}
+
+function nextBalloonRound(){
+  if(balloonRound>=8)return finish(score,8);
+  $("BB").style.width=(balloonRound/8*100)+"%";
+  var sky=$("SKY");
+  sky.innerHTML="";
+  balloonsArr=[];
+
+  var pool=shuffle(D).slice(0,5);
+  balloonTarget=pool[0];
+  $("BQ").innerHTML="🎈 فرقع بالون الحرف: <span style='color:var(--a)'>"+balloonTarget[1]+"</span>";
+  sayBalloonTarget();
+
+  var skyW=sky.clientWidth||320;
+  pool=shuffle(pool);
+  pool.forEach(function(item,idx){
+    var el=document.createElement("div");
+    el.className="balloon";
+    el.textContent=item[0];
+    el.style.background=B_COLORS[idx%B_COLORS.length];
+    var x=14+idx*((skyW-100)/4.2);
+    var y=365+(idx%2)*45+Math.random()*35;
+    var speed=0.85+Math.random()*0.65;
+    el.style.left=x+"px";
+    el.style.top=y+"px";
+
+    el.onclick=function(){
+      if(item[0]===balloonTarget[0]){
+        good();
+        addStar(1);
+        score++;
+        balloonRound++;
+        sky.innerHTML="";
+        if(balloonRAF){cancelAnimationFrame(balloonRAF);balloonRAF=null}
+        say("ممتاز!");
+        later(nextBalloonRound,500);
+      }else{
+        bad();
+        el.style.opacity="0.3";
+        el.style.pointerEvents="none";
+      }
+    };
+    sky.appendChild(el);
+    balloonsArr.push({el:el,x:x,y:y,speed:speed,phase:Math.random()*6});
+  });
+
+  function animateBalloons(){
+    if($("balloons").classList.contains("hidden")||!balloonsArr.length){balloonRAF=null;return}
+    var maxW=sky.clientWidth||320;
+    balloonsArr.forEach(function(b){
+      b.y-=b.speed;
+      b.phase+=0.04;
+      var swayX=Math.max(6,Math.min(maxW-84,b.x+Math.sin(b.phase)*10));
+      if(b.y<-110){b.y=375}
+      b.el.style.top=b.y+"px";
+      b.el.style.left=swayX+"px";
+    });
+    balloonRAF=requestAnimationFrame(animateBalloons);
+  }
+  balloonRAF=requestAnimationFrame(animateBalloons);
+}
+
+// =========================================================
+// 6. ألبوم الملصقات ونهاية الجولة + الكونفيتي
+// =========================================================
+function openStickers(){
+  show("stickers");
+  var sl=$("SL");sl.innerHTML="";
+  STICKERS.forEach(function(st){
+    var unlocked=total>=st.need;
+    var card=document.createElement("div");
+    card.className="sticker-card"+(unlocked?"":" locked");
+    card.innerHTML='<div class="sticker-icon">'+st.icon+'</div>'
+      +'<div class="sticker-lbl">'+(unlocked?st.name:"🔒 "+st.need+" ⭐")+'</div>';
+    sl.appendChild(card);
+  });
+}
+
+function finish(sc,maxSc){
+  if(lastGame==="balloons"){$("BB").style.width="100%"}
+  else{$("B").style.width="100%"}
+  var ratio=sc/maxSc;
+  var s=ratio>=0.85?3:ratio>=0.5?2:1;
+  $("ET").textContent=sc+" / "+maxSc+" 🎉";
+  $("ES").textContent="⭐".repeat(s);
+  show("end");
+  good();
+  launchConfetti();
+  later(function(){say("أحسنت! أنت بطل")},250);
+}
+
+function replayLast(){
+  if(lastGame==="balloons")startBalloons();
+  else startQ(lastGame);
+}
+
+function launchConfetti(){
+  var c=$("confetti"),ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  var parts=[];
+  for(var k=0;k<55;k++){
+    parts.push({
+      x:Math.random()*c.width,
+      y:-20-Math.random()*120,
+      vx:(Math.random()-0.5)*5,
+      vy:3+Math.random()*5,
+      size:6+Math.random()*6,
+      col:B_COLORS[k%B_COLORS.length]
+    });
+  }
+  var frames=0;
+  function step(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;
+      ctx.fillStyle=p.col;
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+    });
+    frames++;
+    if(frames<85)requestAnimationFrame(step);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  requestAnimationFrame(step);
+}
+
+show("menu");
+</script>
+</body>
+</html>
